@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "numbafy"
+version = "1.0.0"
+authors = [{name = "Janko Slavič", email = "janko.slavic@fs.uni-lj.si"}]
+maintainers = [{name = "Janko Slavič", email = "janko.slavic@fs.uni-lj.si"}]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+description = "Turn a (huge) SymPy expression into a Numba-compiled function: constants, common subexpressions and a @jit-decorated function as source code."
+readme = "README.md"
+keywords = ["sympy", "numba", "lambdify", "code generation", "symbolic", "jit"]
+requires-python = ">=3.10"
+
+dependencies = [
+    "sympy>=1.6",
+    "numba>=0.55",
+]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Code Generators",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "build",
+    "twine",
+]
+
+[project.urls]
+homepage = "https://github.com/jankoslavic/numbafy"
+source = "https://github.com/jankoslavic/numbafy"
+issues = "https://github.com/jankoslavic/numbafy/issues"
+changelog = "https://github.com/jankoslavic/numbafy/blob/master/CHANGELOG.md"
+
+# The package is a single module.
+[tool.hatch.build.targets.wheel]
+only-include = ["numbafy.py"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "numbafy.py",
+    "tests/*.py",
+    "examples/large_model.json.gz",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

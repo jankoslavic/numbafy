@@ -1,8 +1,13 @@
-name: env-py
+# Environment for Binder (Showcase.ipynb).
+name: numbafy
 channels:
   - conda-forge
 dependencies:
-  - python
+  - python=3.12
   - numpy
   - numba
   - sympy
+  - notebook
+  - pip
+  - pip:
+    - -e .
