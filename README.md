@@ -2,7 +2,6 @@
 
 [![PyPI](https://img.shields.io/pypi/v/numbafy.svg)](https://pypi.org/project/numbafy/)
 [![Tests](https://github.com/jankoslavic/numbafy/actions/workflows/test.yml/badge.svg)](https://github.com/jankoslavic/numbafy/actions/workflows/test.yml)
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jankoslavic/numbafy/master?filepath=Showcase.ipynb)
 
 Turn a SymPy expression into a [Numba](https://numba.pydata.org/)-compiled function.
 
@@ -63,8 +62,7 @@ numbafy_func(a=2.0, b=3.0)   # 11.2
 ## A large expression
 
 `examples/large_model.json.gz` holds an equation of motion with 8 parameters,
-36 constants and about 290 000 operations. See `Showcase.ipynb`
-([run it on Binder](https://mybinder.org/v2/gh/jankoslavic/numbafy/master?filepath=Showcase.ipynb)).
+36 constants and about 290 000 operations. See `Showcase.ipynb`.
 
 ```python
 import gzip, json
