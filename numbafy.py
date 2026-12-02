@@ -27,11 +27,13 @@ the compiled function.
 __version__ = '1.0.0'
 __all__ = ['numbafy', 'numbafy_function', '__version__']
 
+import numbers
 from collections.abc import Iterable
 
 import sympy as sym
 from sympy.printing.numpy import NumPyPrinter
 from sympy.printing.pycode import PythonCodePrinter
+from sympy.utilities.iterables import topological_sort
 
 _PRINTERS = {'math': PythonCodePrinter, 'numpy': NumPyPrinter}
 _HEADERS = {'math': 'import math\nfrom numba import jit\n\n',
@@ -45,10 +47,8 @@ def _as_symbol(p):
 
 def _print_value(value, printer):
     """Source code for the value of a constant."""
-    if isinstance(value, bool):
-        return repr(value)
-    if isinstance(value, (int, float)):
-        return repr(value)
+    if isinstance(value, numbers.Number) and not isinstance(value, sym.Basic):
+        return repr(getattr(value, 'item', lambda: value)())
     return printer.doprint(sym.sympify(value))
 
 
@@ -67,8 +67,8 @@ def numbafy(expression, parameters=None, constants=None, use_cse=False,
         be valid Python identifiers.
     constants : dict, optional
         ``{symbol: value}``; every symbol becomes a local variable assigned
-        at the start of the function. Values may be Python numbers or SymPy
-        expressions.
+        at the start of the function. Values may be Python or NumPy numbers
+        or SymPy expressions of other constants, in any order.
     use_cse : bool, optional
         Apply ``sympy.cse`` (common subexpression elimination) and write each
         subexpression as an intermediate variable. Recommended for large
@@ -125,8 +125,9 @@ def numbafy(expression, parameters=None, constants=None, use_cse=False,
         raise ValueError(f'Free symbols that are neither parameters nor constants: {names}')
 
     lines = []
-    for k, v in constants.items():
-        lines.append(f'{k} = {_print_value(v, printer)}')
+    edges = [(s, k) for k, v in constants.items() if isinstance(v, sym.Basic) for s in v.free_symbols & constants.keys()]
+    for k in topological_sort((list(constants), edges), key=list(constants).index):
+        lines.append(f'{k} = {_print_value(constants[k], printer)}')
 
     if use_cse:
         replacements, reduced = sym.cse(expressions)

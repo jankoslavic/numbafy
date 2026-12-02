@@ -52,16 +52,16 @@ def test_math_functions_match_sympy(use_cse):
 
 
 def test_constants_of_several_kinds():
-    x, k, r, n, e = sym.symbols('x, k, r, n, e')
-    expr = k * x + r * x**2 + n + e * x**3
+    x, k, r, n, e, g = sym.symbols('x, k, r, n, e, g')
+    expr = k * x + r * x**2 + n + e * x**3 + g
     f = numbafy_function(expr, parameters=[x],
-                         constants={k: 1.5, r: sym.Rational(1, 4), n: 2, e: sym.pi / 2})
-    assert f(2.0) == pytest.approx(1.5 * 2 + 0.25 * 4 + 2 + math.pi / 2 * 8)
+                         constants={k: 1.5, r: sym.Rational(1, 4), n: 2, e: sym.pi / 2, g: np.float64(0.5)})
+    assert f(2.0) == pytest.approx(1.5 * 2 + 0.25 * 4 + 2 + math.pi / 2 * 8 + 0.5)
 
 
 def test_constants_may_depend_on_other_constants():
     x, a, b = sym.symbols('x, a, b')
-    f = numbafy_function(a * x + b, parameters=[x], constants={a: 2.0, b: a + 1})
+    f = numbafy_function(a * x + b, parameters=[x], constants={b: a + 1, a: 2.0})
     assert f(1.0) == pytest.approx(5.0)
 
 
