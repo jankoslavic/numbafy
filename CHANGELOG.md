@@ -6,6 +6,7 @@
 - NumPy scalars (e.g. `np.float64(1.5)`) as constant values: they were written as
   `np.float64(1.5)` in the generated code, which failed to compile.
 - Constants that depend on other constants may now be given in any order.
+- Minimum SymPy version raised from 1.6 to 1.10 (older versions do not work).
 
 ## 1.0.0 (2026-09-20)
 

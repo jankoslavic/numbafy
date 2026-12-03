@@ -20,7 +20,7 @@ and evaluates it in microseconds.
 pip install numbafy
 ```
 
-Requires Python 3.10+, SymPy and Numba.
+Requires Python 3.10+, SymPy 1.10+ and Numba.
 
 ## Basic example
 
@@ -103,7 +103,8 @@ numbafy(expression, parameters=None, constants=None, use_cse=False,
 - `expression` – a SymPy expression, or a list/tuple/`Matrix` of expressions
   (the function then returns a tuple).
 - `parameters` – the arguments of the function, in order (symbols or names).
-- `constants` – `{symbol: value}`; values may be numbers or SymPy expressions.
+- `constants` – `{symbol: value}`; values may be Python or NumPy numbers or SymPy
+  expressions (also of other constants, given in any order).
 - `use_cse` – common subexpression elimination; recommended for large expressions.
 - `new_function_name` – name of the generated function.
 - `jit_options` – keyword arguments for `numba.jit`, e.g. `{'cache': True}` or

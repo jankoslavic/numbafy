@@ -15,7 +15,7 @@ keywords = ["sympy", "numba", "lambdify", "code generation", "symbolic", "jit"]
 requires-python = ">=3.10"
 
 dependencies = [
-    "sympy>=1.6",
+    "sympy>=1.10",
     "numba>=0.55",
 ]
 
