@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "numbafy"
-version = "1.0.0"
+version = "1.0.1"
 authors = [{name = "Janko Slavič", email = "janko.slavic@fs.uni-lj.si"}]
 maintainers = [{name = "Janko Slavič", email = "janko.slavic@fs.uni-lj.si"}]
 license = "GPL-3.0-or-later"

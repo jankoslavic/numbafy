@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 (2026-12-03)
 
 ### Fixed
 - NumPy scalars (e.g. `np.float64(1.5)`) as constant values: they were written as

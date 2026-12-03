@@ -24,7 +24,7 @@ saving to a file or for ``exec``); ``numbafy_function`` executes it and returns
 the compiled function.
 """
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __all__ = ['numbafy', 'numbafy_function', '__version__']
 
 from collections.abc import Iterable
