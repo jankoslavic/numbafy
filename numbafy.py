@@ -27,7 +27,6 @@ the compiled function.
 __version__ = '1.0.0'
 __all__ = ['numbafy', 'numbafy_function', '__version__']
 
-import numbers
 from collections.abc import Iterable
 
 import sympy as sym
@@ -47,8 +46,10 @@ def _as_symbol(p):
 
 def _print_value(value, printer):
     """Source code for the value of a constant."""
-    if isinstance(value, numbers.Number) and not isinstance(value, sym.Basic):
-        return repr(getattr(value, 'item', lambda: value)())
+    if not isinstance(value, sym.Basic) and hasattr(value, 'item'):
+        value = value.item()  # NumPy scalar -> Python number
+    if isinstance(value, (int, float, complex)):
+        return repr(value)
     return printer.doprint(sym.sympify(value))
 
 
@@ -125,8 +126,10 @@ def numbafy(expression, parameters=None, constants=None, use_cse=False,
         raise ValueError(f'Free symbols that are neither parameters nor constants: {names}')
 
     lines = []
-    edges = [(s, k) for k, v in constants.items() if isinstance(v, sym.Basic) for s in v.free_symbols & constants.keys()]
-    for k in topological_sort((list(constants), edges), key=list(constants).index):
+    order = list(constants)
+    edges = [(s, k) for k, v in constants.items() if isinstance(v, sym.Basic)
+             for s in v.free_symbols & constants.keys()]
+    for k in topological_sort((order, edges), key=order.index):
         lines.append(f'{k} = {_print_value(constants[k], printer)}')
 
     if use_cse:

@@ -1,3 +1,5 @@
+import decimal
+import fractions
 import gzip
 import json
 import math
@@ -52,11 +54,12 @@ def test_math_functions_match_sympy(use_cse):
 
 
 def test_constants_of_several_kinds():
-    x, k, r, n, e, g = sym.symbols('x, k, r, n, e, g')
-    expr = k * x + r * x**2 + n + e * x**3 + g
+    x, k, r, n, e, g, q, d = sym.symbols('x, k, r, n, e, g, q, d')
+    expr = k * x + r * x**2 + n + e * x**3 + g + q + d
     f = numbafy_function(expr, parameters=[x],
-                         constants={k: 1.5, r: sym.Rational(1, 4), n: 2, e: sym.pi / 2, g: np.float64(0.5)})
-    assert f(2.0) == pytest.approx(1.5 * 2 + 0.25 * 4 + 2 + math.pi / 2 * 8 + 0.5)
+                         constants={k: 1.5, r: sym.Rational(1, 4), n: 2, e: sym.pi / 2, g: np.float64(0.5),
+                                    q: fractions.Fraction(1, 8), d: decimal.Decimal('0.25')})
+    assert f(2.0) == pytest.approx(1.5 * 2 + 0.25 * 4 + 2 + math.pi / 2 * 8 + 0.5 + 0.125 + 0.25)
 
 
 def test_constants_may_depend_on_other_constants():
