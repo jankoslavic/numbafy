@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- NumPy scalars (e.g. `np.float64(1.5)`) as constant values: they were written as
+  `np.float64(1.5)` in the generated code, which failed to compile.
+- Constants that depend on other constants may now be given in any order.
+
 ## 1.0.0 (2026-09-20)
 
 First release of the modernised package (the last one on PyPI was 0.52 from 2018).
